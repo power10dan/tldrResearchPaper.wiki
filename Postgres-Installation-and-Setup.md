@@ -215,9 +215,10 @@ set. Thus I had to hardcode the outfile path. Here is an example usage
 
 
 ## Importing
-To import we just feed the sql file back into the database
+To import we just feed the sql file back into the database. The `dbname` in the psql command **is not** created from this command. Thus, beforehand we must generate an empty database using a template for psql to fill, like this:
 ```
-psql dbname < infile
+createdb -T template0 tldrDb -U postgres
+psql -d tldrDb -U postgres -f backupfile
 ```
 
 # References
