@@ -128,6 +128,25 @@ is. This can be done using the db, below is an example on my machine:
     
     postgres=# 
 
+You'll want to start and enable postgresql to start on login. This will depend on your operating system, on Arch linux this is simply done using systemd like this:
+
+Starting postgresql:
+```
+sudo systemctl start postgresql.service
+```
+
+Enabling postgresql to run at boot:
+```
+sudo systemctl enable postgresql.service
+```
+
+If you don't start postgresql then when you attempt to use `psql` you'll get an error that looks like this:
+```
+tldrResearchPaper/bkups | psql -d tldrDb
+psql: could not connect to server: No such file or directory
+	Is the server running locally and accepting
+```
+
 # Simple Commands
 See ref 3 for a cheatsheet, and the postgresAdminCmds.md file 
 
