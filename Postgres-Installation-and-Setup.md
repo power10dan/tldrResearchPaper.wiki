@@ -9,6 +9,12 @@ On my system this is simply
 ```
 sudo pacman -S postgresql
 ```
+On Ubuntu:
+
+```
+sudo apt-get install postgresql
+sudo apt-get install postgresql-contrib
+```
 
 On Mac this is
 
@@ -89,6 +95,17 @@ if it was successful it should look like this:
     Success. You can now start the database server using:
     
     pg_ctl -D /var/lib/postgres/data -l logfile start
+
+On Ubuntu systems:
+```
+sudo -u postgres createuser --interactive
+createdb -T template0 tldrDb -U (name_of_created_user)
+psql -d tldrDb -U (name_of_created_user) -f (most_recent_backup_file)
+```
+Now you should be able to use psql like so:
+```
+psql -d tldrDb -U (name_of_created_user)
+```
 
 Now exit the `su` from the postgres user like this: 
 
