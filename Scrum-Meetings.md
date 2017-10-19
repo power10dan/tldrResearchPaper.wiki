@@ -2,7 +2,11 @@
 
 ### 10/02/2017
 
+![2](http://web.engr.oregonstate.edu/~danm/scrum/10-2.jpg)
+
 ### 10/03/2017
+
+![3](http://web.engr.oregonstate.edu/~danm/scrum/10-3.jpg)
 
 ### 10/04/2017
 
