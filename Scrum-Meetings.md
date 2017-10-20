@@ -54,4 +54,4 @@
 
 ### 10/19/2017
 
-![19](http://web.engr.oregonstate.edu/~danm/scrum/10-19.jpg)
+![19](http://web.engr.oregonstate.edu/~danm/scrum/10-19.jpeg)
