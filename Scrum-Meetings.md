@@ -47,3 +47,7 @@
 ### 10/17/2017
 
 ![17](http://web.engr.oregonstate.edu/~danm/scrum/10-17.jpg)
+
+### 10/19/2017
+
+![19](http://web.engr.oregonstate.edu/~danm/scrum/10-19.jpg)
