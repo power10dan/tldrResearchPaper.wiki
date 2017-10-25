@@ -1,5 +1,3 @@
-# Pictures
-
 ### 10/02/2017
 
 ![2](http://web.engr.oregonstate.edu/~danm/scrum/10-2.jpg)
