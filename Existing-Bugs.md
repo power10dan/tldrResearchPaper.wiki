@@ -1,1 +1,0 @@
-1. XML output is only checked against the string "Introduction" and not any variations (regex).
