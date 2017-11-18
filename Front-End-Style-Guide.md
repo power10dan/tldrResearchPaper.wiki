@@ -17,11 +17,11 @@ export const createProfileST // the store for create Profile
 ```
 
 # Naming Actions
-Actions should be named in `camelCase` like so:
+Actions should be named in `camelCase` and suffixed with "Action" like so:
 ```javascript
-export function getDownload
-export function addSummary
-export function uploadFile
+export function getDownloadAction
+export function addSummaryAction
+export function uploadFileAction
 ```
 
 # Reducers
@@ -82,7 +82,7 @@ function mapDispatchToProps(dispatch){
 }
 ```
 
-and then these can be called in their handler functions:
+and then these can be called in their handler functions like so:
 
 ```javascript
 ...
@@ -97,3 +97,10 @@ handleClick = (fileObj) => {
 }
 ...
 ```
+# Summary
+- variables are all lower case in `snake_case`, are pre-prended with a flag descriptor of their context
+- functions are in `camelCase`
+- Actions and Reducers follow function guidelines and are suffixed with what they are e.g. `fooAction` `fooReducer`
+- The Redux Store is special and is `camelCase` and suffixed with `ST` like: `generalST`
+- Handler functions follow function guidelines and are **prefixed** with "handle"
+- prop names in a component follow function guidelines and are **prefixed** with "get"
