@@ -111,11 +111,11 @@ function _createProfileAction(username,
 }
 
 export function createProfileAction(user_name,
-                                    pass_word_one,
-                                    pass_word_two,
+                                    password_one,
+                                    password_two,
                                     user_email) {
 	return dispatch => {
-  		  _createProfile(user_name, pass_word_one, pass_word_two, user_email)
+  		  _createProfile(user_name, password_one, password_two, user_email)
             .then((response) => {
 
 ...
