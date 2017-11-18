@@ -121,6 +121,54 @@ export function createProfileAction(user_name,
 ...
 ```
 
+# Component Props
+Passing a lot of stuff to child props can become really hard to read. The right way is align the Component with the first prop, then align each prop after that with its respective argument. Furthermore add a blank line after every component to highlight the block of component code. Lastly, the end tag should be on a new line, aligned with the opening component tag. Here is an example:
+```javascript
+// Bad
+return(
+	<div>
+                // Props after the first one should be on new lines, the first one stays with its Component tag
+		<ErrSnack message={this.state.message} openDialog={this.state.opWindow} />
+
+                // The end tag should be on a newline to highlight the closing of the code block
+		<AppTopBar uploadFile={this.handleClick} loading={false} loggedIn={true} disable={false}/> 
+		<GridCardView 
+		arrayOfData = {this.state.fileData} 
+		cardDia={this.openCardDialog} 
+		isOpenSum={this.state.isOpenSum}
+		closeDia={this.closeCardDialog}
+		sectionFunc={this.getSectionOfSum}
+		summaryFunc={this.getSumm}
+		submitNewSummary={this.handleAddSummary}
+		/>	
+</div>
+
+// good
+return(
+	<div>
+		<ErrSnack message    = {this.state.message}
+                          openDialog = {this.state.opWindow}
+                />
+
+		<AppTopBar uploadFileAction = {this.handleClick}
+                           loading          = {false}
+                           loggedIn         = {true}
+                           disable          = {false}
+                />
+
+		<GridCardView arrayOfData      = {this.state.fileData} 
+			      cardDia          = {this.openCardDialog} 
+			      isOpenSum        = {this.state.isOpenSum}
+			      closeDia         = {this.closeCardDialog}
+			      sectionFunc      = {this.getSectionOfSum}
+			      summaryFunc      = {this.getSumm}
+			      submitNewSummary = {this.handleAddSummary}
+                              getPDF           = {this.handleGetPDF}
+		/>	
+	</div>
+
+```
+
 # Summary
 - variables are all lower case in `snake_case`, are pre-prended with a flag descriptor of their context
 - functions are in `camelCase`
