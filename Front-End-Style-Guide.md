@@ -102,31 +102,22 @@ handleClick = (fileObj) => {
 Action helper functions should have a leading underscore and copy the Action name exactly. These helper functions should **actually query the server**. Then the actual Action function should handle the async and validation logic like so:
 ```javascript
 function _createProfileAction(username,
-                        password_one,
-                        password_two,
-                        account_email_address) {
-    let url = "http://127.0.0.1:8000/rest-auth/registration/";
-    let request = {
-			  method: 'post',
-			  body: JSON.stringify({ username: username, 
-                               account_emailaddress: account_email_address, 
-                               password1: password_one, 
-                               password2: password_two
-                            }),
-			  headers: {
-        	  'Content-Type': 'application/json'
-        }
-		}; 
+                              password_one,
+                              password_two,
+                              account_email_address) {
+    let url = ...
+    let request = ...
     return fetch(url, request);
 }
 
 export function createProfileAction(user_name,
-                              pass_word_one,
-                              pass_word_two,
-                              user_email){
+                                    pass_word_one,
+                                    pass_word_two,
+                                    user_email) {
 	return dispatch => {
   		  _createProfile(user_name, pass_word_one, pass_word_two, user_email)
             .then((response) => {
+
 ...
 ```
 
