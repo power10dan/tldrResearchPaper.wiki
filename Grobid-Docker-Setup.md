@@ -1,4 +1,4 @@
-##Grobid Docker Setup
+## Grobid Docker Setup
 
 Download and install Docker for your specific operating system: https://www.docker.com/
 
