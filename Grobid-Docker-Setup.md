@@ -37,7 +37,7 @@ Below is an example of the FileUploadView using the new docker container.
             inputDir = settings.MEDIA_DOCS
             outputDir = settings.XML_DOCS
             url = 'http://localhost:8080/processFulltextDocument'
-            response = requests.post(url,files={'input':open(path,'rb')})
+            response = request.post(url,files={'input':open(path,'rb')})
         
             with open(outputDir+filename[:-4]+'.fulltext.tei.xml','w') as outputFile:
                 outputFile.write(response.text)
