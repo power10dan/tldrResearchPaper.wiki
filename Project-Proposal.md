@@ -5,6 +5,7 @@ The tldr app is a one stop shop for graduate student researchers. It provides fu
 3. up vote or down vote an answer
 4. generate a research citation graph based on the references in the paper
 5. Automatically be provided with any number of papers referenced in a selected paper
+6. Suggest a paper to the user given a topic or a set of papers
 
 ### Value Proposition
 This app automates functions that any given graduate student already does manually. Furthermore it provides a stack overflow for academic papers with the source material
