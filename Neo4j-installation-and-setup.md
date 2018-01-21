@@ -10,6 +10,11 @@ Once you have it installed you can start it by running
 ```
 neo4j start
 ```
+or the preferred method using systemd:
+```
+sudo systemctl start neo4j
+```
+any other issues starting? See [here](https://github.com/neo4j/neo4j/issues/9349)
 
 of if you are running from an executable directly:
 
