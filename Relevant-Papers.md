@@ -1,0 +1,1 @@
+- [A Flexible System for a Comprehensive Analysis of Bibliographical Data](https://www.researchgate.net/publication/287723670_A_flexible_system_for_a_comprehensive_analysis_of_bibliographical_data)
