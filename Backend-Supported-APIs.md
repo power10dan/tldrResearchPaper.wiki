@@ -13,4 +13,8 @@ All api's are supported in `tldr_be/src/clj/tldr_be/routes/home.clj` and are def
 ```
 You'll notice that `get-user` has extra logic. This route (or view if you are used to Django) is restricted for authorized user's only and only serves as an example of how to do this. It does nothing interesting.
 
-## TODO: Add postman examples to github project and link in this document.
+## Postman Examples
+
+-Download the file at the following link: https://drive.google.com/file/d/16xYszmIWEv1VRl9GnkttIAh5JuB9LhD_/view?usp=sharing
+
+-Unzip the file, then import it through Postman.
