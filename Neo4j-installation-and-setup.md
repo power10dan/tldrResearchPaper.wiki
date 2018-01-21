@@ -14,13 +14,13 @@ or the preferred method using systemd:
 ```
 sudo systemctl start neo4j
 ```
-any other issues starting? See [here](https://github.com/neo4j/neo4j/issues/9349)
 
 of if you are running from an executable directly:
 
 ```
 ./neo4j start
 ```
+any other issues starting? See [here](https://github.com/neo4j/neo4j/issues/9349)
 
 then you can verify that the server started by driving to `http://localhost:7474/`. You should then be able to log in to the dashboard with user `neo4j` and password `neo4j`, and be greeted with a dashboard.
 
