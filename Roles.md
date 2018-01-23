@@ -14,5 +14,4 @@
 * Dan
     - Frontend tech lead
     - UI design lead
-    - Research lead 
     -- Helper: Shashank
