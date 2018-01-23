@@ -1,4 +1,4 @@
-Deployment: Mihai
-QA, Adoption: Shashank
-QA, Tooling, SCRUMLORD: Jeff
-??, ??: Dan
+* Deployment: Mihai
+* QA, Adoption: Shashank
+* QA, Tooling, SCRUMLORD: Jeff
+* ??, ??: Dan
