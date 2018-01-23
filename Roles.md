@@ -12,6 +12,7 @@
     - QA
     - Helper: Dan
 * Dan
-    - ??
-    - ??
+    - Frontend tech lead
+    - UI design lead
+    - Research lead 
     -- Helper: Shashank
