@@ -1,8 +1,10 @@
 * Mihai
+    - Backend Dev
     - Deployment
     - Adoption
     - Helper: Jeff
 * Jeff
+    - Backend Lead
     - QA
     - ScrumLord
     - Tooling
