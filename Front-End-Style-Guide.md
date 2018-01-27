@@ -54,7 +54,7 @@ handleFileUpload = (fileObj) => {
 A ubiquitous pattern in redux is to use the function `mapDispatchToProps` to inject the dispatch-action call into the parent component props. For example, in the previous snippet this piece of code:
 
 ```javascript
-function mapDispatchToProps(dispatch){
+const mapDispatchToProps =(dispatch) => {
 	return({
                 ...
 		upload: (file, jwtToken, nameOfFile)=>{dispatch(uploadFile(file, jwtToken, nameOfFile));},
@@ -65,7 +65,7 @@ function mapDispatchToProps(dispatch){
 exposes the name `upload` to the components props. So this pattern **enables** the handler `handleFileUpload` to call `this.props.upload` in its body. Due to the redirection it becomes important to have standardized names as to not confuse the namespace. Prop names such as this should be made in `camelCase` and should be prefixed with a "get" like so:
 
 ```javascript
-function mapDispatchToProps(dispatch){
+const mapDispatchToProps = (dispatch) => {
 	return({
 		getFiles: (jwtToken)=>{dispatch(getAllFiles(jwtToken));},
 		getPDF: (fileName, jwtToken)=>{dispatch(downloadPDF(jwtToken, fileName));},
@@ -92,30 +92,31 @@ handleClick = (fileObj) => {
 ```
 
 # Action helper functions
-Action helper functions should have a leading underscore and copy the Action name exactly. These helper functions should **actually query the server**. Then the actual Action function should handle the async and validation logic like so:
+Action helper functions should have the same naming conventions as Reducers and Actions, and have a different identifier than the parent function.  These helper functions should **actually query the server**. Then the actual Action function should handle the async and validation logic like so:
 ```javascript
-function _createProfileAction(username,
+const  CreateDispatchProfileAction = (username,
                               password_one,
                               password_two,
-                              account_email_address) {
+                              account_email_address) => {
     let url = ...
     let request = ...
     return fetch(url, request);
 }
 
-export function createProfileAction(user_name,
+export const CreateProfileAction = (user_name,
                                     password_one,
                                     password_two,
-                                    user_email) {
+                                    user_email) => {
 	return dispatch => {
-  		  _createProfile(user_name, password_one, password_two, user_email)
+  		  CreateDispatchProfileAction(user_name, password_one, password_two, user_email)
             .then((response) => {
 
 ...
 ```
 
 # Component Props
-Passing a lot of stuff to child props can become really hard to read. The right way is align the Component with the first prop, then align each prop after that with its respective argument. Furthermore add a blank line after every component to highlight the block of component code. Lastly, the end tag should be on a new line, aligned with the opening component tag. Here is an example:
+Passing a lot of stuff to child props can become really hard to read. The right way is align the Component with the first prop, then align each prop after that with its respective argument. However, if you have more than 5 props to pass into a component, use the {...props} notation for non-class objects and {...this.props} for 
+class objects. 
 ```javascript
 // Bad
 return(
