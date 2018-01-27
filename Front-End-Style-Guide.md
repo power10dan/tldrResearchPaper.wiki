@@ -162,12 +162,3 @@ return(
 	</div>
 
 ```
-
-# Summary
-- variables are all lower case in `snake_case`, are pre-prended with a flag descriptor of their context
-- functions are in `camelCase`
-- Actions and Reducers follow function guidelines and are suffixed with what they are e.g. `fooAction` `fooReducer`
-- The Redux Store is special and is `camelCase` and suffixed with `ST` like: `generalST`
-- Handler functions follow function guidelines and are **prefixed** with "handle"
-- prop names in a component follow function guidelines and are **prefixed** with "get"
-- Action helper are where the backend is queried, and should copy the corresponding action name exactly but with a leading underscore
