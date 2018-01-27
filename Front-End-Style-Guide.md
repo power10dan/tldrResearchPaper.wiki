@@ -1,35 +1,28 @@
 # Variables
-Variables should all be named using **snake case** like so `this_is_my_var`. Furthermore variables should hold their context in **the prefix of the snake case**. Examples:
+Variables should all be named using **camal case** like so `thisIsMyVar`. Furthermore, all variables should be declared with the **let** statement. Examples:
 ```javascript
-var a_file_name       // a filename variable in the actions module
-var r_file_name       // a filename variable in the reducers
-var c_foo            // a foo variable in the controller
-var p_foo            // a foo variable in the presenter
-var st_is_registered // a boolean variable in the store that determines registration
+let fileName      // a filename variable
+```
+Variable names that are context-specific (i.e. fileName that comes from the reducer) should
+be **explicitly** mentioned. Going back to the fileName example, if that variable came
+from the reducers, then it should be named 
+```javascript
+let reducerFileName = "my very long file name."
 ```
 
 ## Constants and State
 Constants and State are special cases. Constants should be naked of context and **not** in snake case like so `var myconstant`. Action types should follow redux guidelines and be in ALLCAPS. The names for redux stores should have a **trailing ST** like so:
 
 ```javascript
-export const generalST      // the store for general State
-export const createProfileST // the store for create Profile
+export const GENERALSTATE      // the store for general State
+export const CREATEPROFILE    // the store for create Profile
 ```
 
-# Naming Actions
-Actions should be named in `camelCase` and suffixed with "Action" like so:
+# Naming Actions and Reducers
+Actions and Reducers should begin with capital letters for each new word:
 ```javascript
-export function getDownloadAction
-export function addSummaryAction
-export function uploadFileAction
-```
-
-# Reducers
-Reducers, like actions should be in `camelCase`, because their names are hidden by multiple layers of redirection can have longer names, because of this all reducers **have a trailing "Reducer"** suffix like so:
-```javascript
-export default function generalSTReducer
-export default function userProfileSTReducer
-export default function isLoadingReducer
+export const    GetDownloadAction = () => {...}
+export const    AddSummaryAction = () => {...}
 ```
 
 # Controller component handler functions
