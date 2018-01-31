@@ -24,3 +24,21 @@ any other issues starting? See [here](https://github.com/neo4j/neo4j/issues/9349
 
 then you can verify that the server started by driving to `http://localhost:7474/`. You should then be able to log in to the dashboard with user `neo4j` and password `neo4j`, and be greeted with a dashboard.
 
+
+### Mandatory Post Installation
+After installation you need to do the following in order to have the app function properly:
+1. Upload some file, it doesn't matter what it is, after that open the neo4j dashboard and run the following:
+```cypher
+CREATE CONSTRAINT ON (p:Original) ASSERT p.title IS UNIQUE
+CREATE CONSTRAINT ON (c:Cited) ASSERT c.title IS UNIQUE
+```
+After creating those constraints you need to add the `apoc` plugin in order for the performant versions of `get-all-shared-children` or `getChildrenInter` api. To do this follow the instructions listed [here](https://github.com/neo4j-contrib/neo4j-apoc-procedures). Basically just download the latest jar file and put it in your neo4j plugin directory. For me this was: `apoc-3.2.3.5-all.jar` and the plugin location was: `/usr/share/java/neo4j/plugins` yours may be different this was on Arch Linux. After that you can open the neo4j dashboard and run the following to check it is installed:
+```cypher
+RETURN apoc.version()
+```
+
+And you should get a response that looks like:
+```cypher
+apoc.version()
+"3.2.3.5"
+```
