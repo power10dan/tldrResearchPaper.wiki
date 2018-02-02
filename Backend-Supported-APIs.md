@@ -42,14 +42,14 @@ request(options, function (error, response, body) {
 ```
 
 ### GetFile
-**API:** /api/getFile/  
-TODO after converting to a GET request
+**API:** /api/getFile/   
+TODO after converting to a GET request   
 **Request:** NodeJS style
 ```javascript
 ```
 ### Get Children Union
-**API:** /api/getChildrenUnion/
-**Request:** NodeJS style
+**API:** /api/getChildrenUnion/   
+**Request:** NodeJS style   
 ```javascript
 var request = require("request");
 
@@ -75,9 +75,9 @@ request(options, function (error, response, body) {
 **Note**: This will accept any number of `id` or `title` or just one of either, so you can mix `id` and `title` or not. Your choice
 
 
-### get Children Intersection
-**API:** /api/getChildrenInter/  
-**Request:** NodeJS style  
+### get Children Intersection   
+**API:** /api/getChildrenInter/   
+**Request:** NodeJS style   
 
 ```javascript
 var request = require("request");
