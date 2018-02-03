@@ -3,7 +3,7 @@ All api's are supported in `tldr_be/src/clj/tldr_be/routes/home.clj` and are def
 ```clojure
 (defroutes bus-routes ;;business-routes
   (POST "/api/uploadFile/"       [] d/insert-doc!)
-  (POST "/api/getFile/"          [] d/get-doc)
+  (GET  "/api/getFile/"          [] d/get-doc)
   (GET  "/api/getChildrenUnion/" [] neo/get-all-children)
   (GET  "/api/getChildrenInter/" [] neo/get-all-shared-children)
   (POST "/login/" [] auth_handler/create-auth-token)
@@ -42,13 +42,42 @@ request(options, function (error, response, body) {
 ```
 
 ### GetFile
-**API:** /api/getFile/   
-TODO after converting to a GET request   
-**Request:** NodeJS style
-```javascript
+**API:** /api/getFile/     
+**Request:** Query Parameters 
+```
+http://localhost:3000/api/getFile/?pgid=5&filename="bananas_lenses"
+http://localhost:3000/api/getFile/?pgid=5
+http://localhost:3000/api/getFile/?filename="bananas_lenses"
+```
+
+**Request:** NodeJS Request Style    
+```javascript 
+var request = require("request");
+
+var options = { method: 'GET',
+  url: 'http://localhost:3000/api/getFile/',
+  qs: { pgid: '5', filename: '%22bananas_lenses%22' },
+  headers: 
+   { 'Postman-Token': '999ca26e-5591-0b5d-cad9-8d61a0d932b3',
+     'Cache-Control': 'no-cache' } };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
 ```
 ### Get Children Union
 **API:** /api/getChildrenUnion/   
+**Request:** Query Parameters
+```
+http://localhost:3000/api/getChildrenUnion/?title="Variational Databases"&id=1140&title="Formula Choice Calculus"
+http://localhost:3000/api/getChildrenUnion/?title="Variational Databases"&title="Formula Choice Calculus"
+http://localhost:3000/api/getChildrenUnion/?title="Variational Databases"
+http://localhost:3000/api/getChildrenUnion/?id=1140
+http://localhost:3000/api/getChildrenUnion/?id=1023&id=1140&id=1143
+```
+
 **Request:** NodeJS style   
 ```javascript
 var request = require("request");
@@ -77,6 +106,14 @@ request(options, function (error, response, body) {
 
 ### get Children Intersection   
 **API:** /api/getChildrenInter/   
+**Request:** Query Parameters
+```
+http://localhost:3000/api/getChildrenInter/?title="Variational Databases"&id=1140&title="Formula Choice Calculus"
+http://localhost:3000/api/getChildrenInter/?title="Variational Databases"&title="Formula Choice Calculus"
+http://localhost:3000/api/getChildrenInter/?title="Variational Databases"
+http://localhost:3000/api/getChildrenInter/?id=1140
+http://localhost:3000/api/getChildrenInter/?id=1023&id=1140&id=1143
+```
 **Request:** NodeJS style   
 
 ```javascript
