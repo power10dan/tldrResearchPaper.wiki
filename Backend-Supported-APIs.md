@@ -21,6 +21,7 @@ You'll notice that `get-user` has extra logic. This route (or view if you are us
 
 ## Text Based Examples
 ### UploadFile
+#### Upload a pdf to the server for processing
 **API:** /api/uploadFile/  
 **Request:** NodeJS style
 ```javascript
@@ -42,6 +43,7 @@ request(options, function (error, response, body) {
 ```
 
 ### GetFile
+#### Given a filename or post gres id return the pdf of a file if one exists.
 **API:** /api/getFile/     
 **Request:** Query Parameters 
 ```
@@ -68,6 +70,7 @@ request(options, function (error, response, body) {
 });
 ```
 ### Get Children Union
+#### Given one or many neo4j ids or titles return all the children that are reachable from the start nodes in one edge.   
 **API:** /api/getChildrenUnion/   
 **Request:** Query Parameters
 ```
@@ -105,6 +108,7 @@ request(options, function (error, response, body) {
 
 
 ### get Children Intersection   
+#### Same as get Children Union but with an intersection      
 **API:** /api/getChildrenInter/   
 **Request:** Query Parameters
 ```
