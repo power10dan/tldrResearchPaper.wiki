@@ -1,4 +1,5 @@
 * Mihai
+    - Project Manager
     - Backend Dev
     - Deployment
     - Adoption
@@ -9,10 +10,11 @@
     - Tooling
     - Helper: Mihai
 * Shashank
+    - QA
     - Adoption
+    - Frontend Dev
     - Helper: Dan
 * Dan
-    - QA
     - Frontend tech lead
     - UI design lead
     - Helper: Shashank
