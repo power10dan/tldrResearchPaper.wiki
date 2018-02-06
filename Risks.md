@@ -68,3 +68,51 @@ Risks By Quality Attributes:
 #### Contingency Actions
 * We do:
     * If for some reason we cannot deploy to heroku then we can deploy to azure via the uberjar or dockerfile
+
+### D3 cannot handle the animation load
+#### Quality Attribute: Usability
+#### Probability: Medium
+#### Risk Exploration Analysis
+* Jeff performed a spike to select graph databases for the app
+* During the spike he found good documentation on integrating and using D3 with neo4j
+* this was one of the reason we chose to use neo4j graph database
+#### Mitigation Actions
+* We can:
+    * We decouple the visualization of data in the FE from the data services
+#### Contingency Actions
+* We do:
+    * Swap D3 for popmotion library
+    * swap D3 for Velocity.js
+    * Swap D3 for KUTE.js
+
+### Not enough interest from Users
+#### Quality Attribute: Usability
+#### Probability: Medium-low
+#### Risk Exploration Analysis
+* During our MVP we received universal praise for the idea of the app
+* but our sample size was low
+#### Mitigation Actions
+* We can:
+    * We maintain a microservices architecture to maintain flexibility and reuse as much as possible
+    * We list features that MVP users identified as high priority
+#### Contingency Actions
+* We do:
+    * Survey soft release features to determine what if anything could save the idea
+    * Use our soft release as a new MVP but target different demographic (other than EECS)
+    * We rebrand our marketing to target new users
+
+### Neo4j cannot handle the size of our data
+#### Quality Attribute: Efficiency, Reliability
+#### Probability: Very low
+#### Risk Exploration Analysis
+* Jeff did a spike on graph data bases that were compatible with our tech stack
+* from that spike we learned that neo4j has excellent support for clojure and has plugins enabled for heroku and azure
+* Furthermore, Jeff reviewed performance statistics published by neo4j's competitors
+* While those documents neo4j may be slower than some competitors our project will not reach their sample size for several months (~ 1-2 million nodes, 10's of million edges)
+#### Mitigation Actions
+* We can:
+    * We isolate neo4j interaction to a single interface in the backend code
+#### Contingency Actions
+* We do:
+    * We already use postgres in the BE so we can just simulate a graph in postgres (*new risk of not being efficient*)
+    * We swap neo4j for arrangoDB (*new risk of not being able to deploy*)
