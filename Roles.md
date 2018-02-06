@@ -5,15 +5,14 @@
     - Helper: Jeff
 * Jeff
     - Backend Lead
-    - QA
     - ScrumLord
     - Tooling
     - Helper: Mihai
 * Shashank
     - Adoption
-    - QA
     - Helper: Dan
 * Dan
+    - QA
     - Frontend tech lead
     - UI design lead
     - Helper: Shashank
