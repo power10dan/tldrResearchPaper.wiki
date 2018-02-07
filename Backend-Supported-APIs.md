@@ -143,7 +143,7 @@ request(options, function (error, response, body) {
 ```
 **Note**: This follows the exact same pattern as the union api, you can send one or many of `id` or `title` or both as shown. If you only send one then by definition of a set union you'll get all children for just that node
 
-
+### getNumNodes    
 **API:** /api/getNumNodes/   
 **Request:** Query Parameters
 ```
