@@ -143,4 +143,60 @@ request(options, function (error, response, body) {
 ```
 **Note**: This follows the exact same pattern as the union api, you can send one or many of `id` or `title` or both as shown. If you only send one then by definition of a set union you'll get all children for just that node
 
+
+**API:** /api/getNumNodes/   
+**Request:** Query Parameters
+```
+http://localhost:3000/api/getNumNodes/?numNodes=-10
+http://localhost:3000/api/getNumNodes/?numNodes=10
+http://localhost:3000/api/getNumNodes/?numNodes=0
+http://localhost:3000/api/getNumNodes/?numNodes="aaaa"
+```
+**Results:** in order    
+```
+-10: [
+    {
+        "forename": [
+            "Parisa",
+            "Arash",
+            "Eric"
+        ],...
+10: [
+    {
+        "forename": [
+            "Parisa",
+            "Arash",
+            "Eric"
+        ],...
+
+0: Malformed request! Check for mischievous gnomes!
+"aaa": Malformed request! Check for mischievous gnomes!
+```
+**Request:** NodeJS style   
+
+```javascript
+var fs = require("fs");
+var request = require("request");
+
+var options = { method: 'GET',
+  url: 'http://localhost:3000/api/getNumNodes/',
+  qs: { numNodes: '%22aaa%22' },
+  headers: 
+   { 'Postman-Token': 'fef181a5-5c0b-a936-5359-2ec890c6fa81',
+     'Cache-Control': 'no-cache',
+     'content-type': 'multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' },
+  formData: 
+   { file: 
+      { value: 'fs.createReadStream("/home/doyougnu/Downloads/sle11-semantics-first.pdf")',
+        options: 
+         { filename: '/home/doyougnu/Downloads/sle11-semantics-first.pdf',
+           contentType: null } } } };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
 **Toubleshooting**: Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
