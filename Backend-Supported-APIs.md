@@ -198,5 +198,60 @@ request(options, function (error, response, body) {
   console.log(body);
 });
 ```
+### getChildrenUnionBy    
+**API:** /api/getChildrenUnionBy/   
+**Request:** Query Parameters
+```
+http://localhost:3000/api/getChildrenUnionBy/?title="Variational Databases"&ids=3857
+http://localhost:3000/api/getChildrenUnionBy/?title="Variational Databases"&ids=3857&surname="Chen"
+```
+**Results:** in order    
+```
+No Chen: "No Papers Found"
+Chen: [
+    {
+        "forename": [
+            "M",
+            "E",
+            "S"
+        ],
+        "surname": [
+            "Erwig",
+            "Walkingshaw",
+            "Chen"
+        ],
+        "title": [
+            "An Abstract Representation of Variational Graphs"
+        ], ...
+```
+**Request:** NodeJS style   
+
+```javascript
+var request = require("request");
+
+var options = { method: 'GET',
+  url: 'http://localhost:3000/api/getChildrenUnionBy/',
+  qs: 
+   { title: '%22Variational%20Databases%22',
+     ids: '3857',
+     surname: '%22Chen%22' },
+  headers: 
+   { 'Postman-Token': '3e890aeb-567a-a430-6faa-e5299fa8bb17',
+     'Cache-Control': 'no-cache',
+     mode: 'cors',
+     'Content-Type': 'application/json',
+     'content-type': 'multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' },
+  formData: 
+   { 'titles[0]': 'another paper',
+     'titles[1]': 'Propositions as Types *' } };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+
 
 **Toubleshooting**: Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
