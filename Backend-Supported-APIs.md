@@ -25,20 +25,26 @@ You'll notice that `get-user` has extra logic. This route (or view if you are us
 **API:** /api/uploadFile/  
 **Request:** NodeJS style
 ```javascript
-var request = require("request");
+var form = new FormData();
+form.append("file", "/home/doyougnu/Downloads/bananas_lenses.pdf");
 
-var options = { method: 'POST',
-  url: 'http://localhost:3000/api/uploadFile/',
-  headers: 
-   { mode: 'cors',
-     'Content-Type': 'application/json',
-   },
-  formData: { file: undefined } };
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://secret-inlet-27367.herokuapp.com/api/uploadFile/",
+  "method": "POST",
+  "headers": {
+    "Cache-Control": "no-cache",
+    "Postman-Token": "9d3d9d0c-65c4-4332-18cb-4935319005e5"
+  },
+  "processData": false,
+  "contentType": false,
+  "mimeType": "multipart/form-data",
+  "data": form
+}
 
-request(options, function (error, response, body) {
-  if (error) throw new Error(error);
-
-  console.log(body);
+$.ajax(settings).done(function (response) {
+  console.log(response);
 });
 ```
 
