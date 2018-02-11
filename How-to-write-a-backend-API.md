@@ -40,46 +40,66 @@ Now lets go through this process step by step...
 As an example I'll show you how I made the `getChildrenUnion` api. This api needs to interface with neo4j. Whenever I need to interface with neo4j I look up the query I'm looking for on the internet. Then I turn this into clojure code. The core logic for this api sits in `tldr_be/src/clj/tldr_be/neo4j/core.clj` and the function looks like this:
 
 ```clojure
-(defn _get-all-children
+(defn get-all-children
   "given n many nodes find all the children of each node in a set union"
   [& ts]
   (let [q0 (format "WITH [%s] as ts %n" (apply str (interpose "," ts)))
-        q1 "MATCH (p:Original)-[:cites]->(c:Cited) \n"
+        q1 (format "MATCH (p:%s)-[]->(c:%s) \n" @parent-label @child-label)
         q2 "WHERE p.title in ts OR ID(p) in ts RETURN DISTINCT c \n"]
-    (map massage-node
-         (-> (cy/query *neo4j_db* (apply str q0 q1 q2))
-             (get-in [:data])
-             flatten))))
+    (query-neo4j q0 q1 q2)))
+```
 
-
-(defn get-all-children
-  "Wrapper around the engine _get-all-children this function checks the results of
-  the service api, if good returns a 2-tuple (true, results) if bad return false
-  an error message"
-  [& ts]
-  (let [res (apply _get-all-children ts)]
+For neo4j queries, I've defined and written the entire neo4j module to have an interface of a string that represents the cypher query. Then I've defined the function `query-neo4j` to actually perform the query. So you need to define your query and then pass all the arguments *as strings* to the `query-neo4j` function, which can take any number of arguments. The reason for this is that we have DRYer code and that makes it easier to extend the existing module with new functions. `query-neo4j` calls massage-nodes which filters out all the neo4j specific data, if you need to return different data than other apis you'll have to write a special case. The next thing you'll need to understand is the core-wrapper that wraps around the core logic and returns a 2-tuple to the actual handler in the `handler` file. This is done by passing in your core function to a higher ordered function I've defined:
+```clj
+(defn core-wrapper
+  "Given a function that performs a neo4j query. Wrap the function nice and pretty
+  for the handler"
+  [f & ts]
+  (let [res (apply f ts)]
     (if (not (empty? res))
       [true res]
       [false "No papers found"])))
 ```
 
-You'll notice two functions. The real engine is `_get-all-children` this function is making the call to neo4j and is setup to take any number `id`s or `title`s in a list (hence the `& ts` argument, see [here](http://clojure-doc.org/articles/language/functions.html#variadic-functions)). The function that does the actually work should always take a variable number of arguments as long as it makes sense. Once you perform the query with `(cy/tquery)` or `(cy/query)` the need to `map massage-node your-result` because `massage-node` extracts the useful information from the `neo4j` response. You'll notice that I need to use `apply str ...` `apply` basically applies the given function to its input list, see [here](https://clojuredocs.org/clojure.core/apply) for examples. We need to do this because we are using multi-variadic functions (the `[& ts]`) which wraps the arguments into a list implicitly. Basically I follow this process:
+The handler for your core function is created by passing the core function to the `core-wrapper`. Because basically every api will need to run a core function and then return a 2-tuple to the handler we can factor out those operations into the `core-wrapper` and just pass in the core function as `f` and the core functions arguments as `& ts`. see [here](http://clojure-doc.org/articles/language/functions.html#variadic-functions) for information on that syntax. 
+
+
+Some other notes: The function that does the actually work should always take a variable number of arguments as long as it makes sense. You'll notice that I need to use `apply str ...` `apply` basically applies the given function to its input list, see [here](https://clojuredocs.org/clojure.core/apply) for examples. We need to do this because we are using multi-variadic functions (the `[& ts]`) which wraps the arguments into a list implicitly. Basically I follow this process:
 1. Find the query you need to write your core logic function
 2. Test that query out in the neo4j dashboard
-3. Write the actual work function by passing the strings you need to (cy/tquery ...) (cy/query...) You will always need to include `*neo4j_db*` which holds the connection details
+3. Write the actual work function by passing the strings you need to `query-neo4j`, which will automatically call `massage-nodes`
 4. Then you write the wrapper around it which will be extremely similar to the one shown here.
 
-The wrapper you write should be an almost exact copy of the one you see here. The wrapper function should **always return a 2-tuple of [bool result]** to the handler. Which leads me to handers...
+The wrapper function should **always return a 2-tuple of [bool result]** to the handler. Which leads me to handlers...
 
 ### Handlers
-A handlers purpose is to __separate the http request from the data__. So you get an http request, the handler extracts the relevant data, and then passes the data to your core function. **The interface you choose is super important** because everything downstream will expect data a certain way. For example the handler for `get-all-shared-children` looks like this:
+A handlers purpose is to __separate the http request from the data__. So you get an http request, the handler extracts the relevant data, and then passes the data to your core function. **The interface you choose is super important** because everything downstream will expect data a certain way. For example the handler for `get-all-shared-children` and for everything in the neo4j module expects any number of `id`'s or `title`'s and `surname`'s. So In the `utils.core.clj` file I define helper functions `massage-req` and `response-wrapper`. They look like this:
 
 ```clojure
-(defn get-all-children
-  "Given a request that specifies a n-many paper titles get all children for each
-  paper with no duplicates"
+(defn massage-req
+  "Given a request pull out titles and ids and process them returns a collection
+  of valid titles and ids"
   [req]
-  (let [[ok? res] (apply neo/get-all-children (massage-req req))]
+  ;; TODO: Convert to middleware
+  (let [to-vec (fn [a] (cond (coll? a) a (not-nil? a) (vector a) :else nil))
+        massage-str (fn [a] (map #(format "'%s'" (str/replace % "\"" "")) a))
+        ts (to-vec (get-in req [:query-params "title"]))
+        is (to-vec (get-in req [:query-params "id"]))
+        fs (to-vec (get-in req [:query-params "forename"]))
+        ss (to-vec (get-in req [:query-params "surname"]))]
+    (distinct (concat
+               (when ts (massage-str ts))
+               (when is (map parse-int is))
+               (when fs (massage-str fs))
+               (when ss (massage-str ss))))))
+```
+
+```clojure
+(defn response-wrapper
+  "Given a function and a function to feed the first one and request call the
+  function and wrap the response appropriately"
+  [req f g]
+  (let [[ok? res] (apply f g (massage-req req))]
     (if ok?
       {:status 200
        :headers {"Content-Type" "application/json"}
@@ -87,24 +107,17 @@ A handlers purpose is to __separate the http request from the data__. So you get
       (http/bad-request res))))
 ```
 
-where `massage-req` looks like this:
-```clojure
-(defn massage-req
-  "Given a request pull out titles and ids and process them returns a collection
-  of valid titles and ids"
-  [req]
-  (let [_ts (get-in req [:query-params "title"])
-        _is (get-in req [:query-params "id"])
-        ts (cond (coll? _ts) _ts (not-nil? _ts) (vector _ts) :else nil)
-        is (cond (coll? _is) _is (not-nil? _is) (vector _is) :else nil)]
-    (distinct (concat
-               (when ts
-                 (map #(format "'%s'" (str/replace % "\"" "")) ts))
-               (when is
-                 (map parse-int is))))))
+The interface I've defined here is any number of `id`'s or `title`'s or `surname`'s. But these come out of the request as strings so I need to pre-process them before I pass them to my core logic. These things should happen in the handler function **not in the core functions**. The reason for this is that these interfaces may change a bunch but because your core logic should be as abstracted as possible it shouldn't change much at all. This also allows for easier debugging. So `massage-req` grabs the lists out of the request and processes them. For `title`'s and `surname`'s I remove any escaped strings because my core logic assumes a plain string, for `id`'s I parse them to integers. Now you can see why you must return a 2-tuple from the core logic wrapper, its so that the handler can easily dispatch your result and return a response. If you are adding any logic that touches neo4j then **assume the user will be sending one or many** start nodes and please **follow the interface I've already designed here**. The response wrapper takes two functions, the first should be the `core-wrapper` the second should be the actual core function. It then generates the function that will be called by an external source via the api by passing the core function to the `core-wrapper`. Here is what the `get-all-children handler looks like:
 
+```clj
+(defn get-all-children
+  "Given a request that specifies a n-many paper titles get all children for each
+  paper with no duplicates"
+  [req]
+  (response-wrapper req neo/core-wrapper neo/get-all-children))
 ```
-The interface I've defined here is any number of `id`'s or `title`'s. But these come out of the request as strings so I need to pre-process them before I pass them to my core logic. These things should happen in the handler function **not in the core functions**. The reason for this is that these interfaces may change a bunch but because your core logic should be as abstracted as possible it shouldn't change much at all. This also allows for easier debugging. So `massage-req` grabs two lists out of the request and processes them. For `title`'s I remove any escaped strings because my core logic assumes a plain string, for `id`'s I parse them to integers. Now you can see why you must return a 2-tuple from the core logic wrapper, its so that the handler can easily dispatch your result and return a response. If you are adding any logic that touches neo4j then **assume the user will be sending one or many** start nodes and please **follow the interface I've already designed here**.
+
+We could hard code the call to the `core-wrapper` but I figured I would leave it as an input in case you need to do anything special. So to generate the handler function, I pass the `core-wrapper` which takes an `f` and `& ts` and returns a 2-tuple, and the core-function. So the handler will then be a function that takes `& ts` because of currying. When a request comes in the response wrapper will call the core-wrapper with the core function, and inspect the 2-tuple returned by the core-wrapper, then it will dispatch the request as appropriate. The reason for all these function calls is that each one has a separated concern which makes our cohesion very high and our coupling very low.
 
 ### Adding your api to home.clj
 Now that you have your handler made and your core logic function and it's wrapper you can add your api to the `defoutes` call in `tldr_be/src/clj/tldr_be/routes/home.clj` as I described above. You can also check the specific luminus docs for [routes](http://www.luminusweb.net/docs/routes.md) for details. After this you restart your server and test it out with postman.
