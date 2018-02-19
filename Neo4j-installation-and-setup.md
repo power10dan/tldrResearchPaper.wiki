@@ -31,6 +31,7 @@ After installation you need to do the following in order to have the app functio
 ```cypher
 CREATE CONSTRAINT ON (p:Uploaded) ASSERT p.title IS UNIQUE
 CREATE CONSTRAINT ON (c:Cited) ASSERT c.title IS UNIQUE
+CREATE INDEX ON :Uploaded(pgid)
 ```
 After creating those constraints you need to add the `apoc` plugin in order for the performant versions of `get-all-shared-children` or `getChildrenInter` api. To do this follow the instructions listed [here](https://github.com/neo4j-contrib/neo4j-apoc-procedures). Basically just download the latest jar file and put it in your neo4j plugin directory. For me this was: `apoc-3.2.3.5-all.jar` and the plugin location was: `/usr/share/java/neo4j/plugins` yours may be different this was on Arch Linux. After that you can open the neo4j dashboard and run the following to check it is installed:
 ```cypher
