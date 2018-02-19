@@ -203,8 +203,8 @@ request(options, function (error, response, body) {
 **API:** /api/getChildrenUnionBy/   
 **Request:** Query Parameters
 ```
-http://localhost:3000/api/getChildrenUnionBy/?title="Variational Databases"&ids=3857
-http://localhost:3000/api/getChildrenUnionBy/?title="Variational Databases"&ids=3857&surname="Chen"
+http://localhost:3000/api/getChildrenUnionBy/?title="Variational Databases"&id=3857
+http://localhost:3000/api/getChildrenUnionBy/?title="Variational Databases"&id=3857&surname="Chen"
 ```
 **Results:** in order    
 ```
@@ -234,7 +234,7 @@ var options = { method: 'GET',
   url: 'http://localhost:3000/api/getChildrenUnionBy/',
   qs: 
    { title: '%22Variational%20Databases%22',
-     ids: '3857',
+     id: '3857',
      surname: '%22Chen%22' },
   headers: 
    { 'Postman-Token': '3e890aeb-567a-a430-6faa-e5299fa8bb17',
@@ -252,4 +252,74 @@ request(options, function (error, response, body) {
   console.log(body);
 });
 ```
+### getSubGraph   
+**API:** /api/getSubGraph/   
+**Request:** Query Parameters
+```
+http://localhost:9678/api/getSubGraph/?id=3
+http://localhost:3000/api/getChildrenUnionBy/?title="Variational Databases"&ids=3857&surname="Chen"
+```
+**Results:** in order    
+```
+[
+    {
+        "volume": [
+            "8"
+        ],
+        "forename": [
+            "Q",
+            "J",
+            "M",
+            "D"
+        ],
+        "surname": [
+            "Zeng",
+            "Patel",...
+```
+
+```
+[
+    {
+        "forename": [
+            "F",
+            "N"
+        ],
+        "surname": [
+            "Bancilhon",
+            "Spyratos"
+        ],
+        "title": [
+            "Update Semantics of Relational Views"
+        ],
+        "id": 852,...
+```
+**Request:** NodeJS style   
+
+```javascript
+var form = new FormData();
+form.append("file", "/home/doyougnu/Downloads/dbpl17-variational-databases(1).pdf");
+
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "http://localhost:9678/api/getSubGraph/?id=3,2&n=2",
+  "method": "GET",
+  "headers": {
+    "Content-Type": "application/json",
+    "mode": "cors",
+    "Cache-Control": "no-cache",
+    "Postman-Token": "af137d4d-4f07-a2d6-2baf-2920a4f9c443"
+  },
+  "processData": false,
+  "contentType": false,
+  "mimeType": "multipart/form-data",
+  "data": form
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+```
+**CAREFUL WITH THIS API** in its current implementation this api is slow because we need to translate it into an `apoc` procedure. Typical response times are <5 seconds but >2 seconds. You also could get **way more data** than you expect if you aren't careful.
+
 **Toubleshooting**: Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
