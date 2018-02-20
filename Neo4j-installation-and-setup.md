@@ -38,6 +38,12 @@ After creating those constraints you need to add the `apoc` plugin in order for 
 RETURN apoc.version()
 ```
 
+Now you need to whitelist apoc to allow it to reach all the sensitive node porperty data by adding this to the config file:
+```
+dbms.security.procedures.unrestricted=apoc.*
+```
+You can check the location of the config file [here](https://neo4j.com/docs/operations-manual/current/configuration/file-locations/). If you're on linux chances are that it is in `/etc/neo4j/neo4j.conf`
+
 And you should get a response that looks like:
 ```cypher
 apoc.version()
