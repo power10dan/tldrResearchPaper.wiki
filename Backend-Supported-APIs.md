@@ -3,9 +3,14 @@ All api's are supported in `tldr_be/src/clj/tldr_be/routes/home.clj` and are def
 ```clojure
 (defroutes bus-routes ;;business-routes
   (POST "/api/uploadFile/"       [] d/insert-doc!)
-  (GET  "/api/getFile/"          [] d/get-doc)
+  (GET "/api/getFile/"           [] d/get-doc)
   (GET  "/api/getChildrenUnion/" [] neo/get-all-children)
   (GET  "/api/getChildrenInter/" [] neo/get-all-shared-children)
+  (GET  "/api/getChildrenUnionBy/" [] neo/get-all-children-by)
+  (GET  "/api/getChildrenInterBy/" [] neo/get-all-shared-children-by)
+  (GET  "/api/getNumNodes/"      [] neo/get-nodes)
+  (GET "/api/getSubGraph/"       [] neo/get-subgraph)
+  (GET "/api/getRecChildren/"       [] neo/get-recommended-children)
   (POST "/login/" [] auth_handler/create-auth-token)
   (GET "/get-user" [] (restrict auth_handler/get-user {:handler auth/is-auth?
                                                        :on-error on-error})))
@@ -257,76 +262,6 @@ request(options, function (error, response, body) {
 **Request:** Query Parameters
 ```
 http://localhost:9678/api/getSubGraph/?id=3
-http://localhost:3000/api/getChildrenUnionBy/?title="Variational Databases"&ids=3857&surname="Chen"
-```
-**Results:** in order    
-```
-[
-    {
-        "volume": [
-            "8"
-        ],
-        "forename": [
-            "Q",
-            "J",
-            "M",
-            "D"
-        ],
-        "surname": [
-            "Zeng",
-            "Patel",...
-```
-
-```
-[
-    {
-        "forename": [
-            "F",
-            "N"
-        ],
-        "surname": [
-            "Bancilhon",
-            "Spyratos"
-        ],
-        "title": [
-            "Update Semantics of Relational Views"
-        ],
-        "id": 852,...
-```
-**Request:** NodeJS style   
-
-```javascript
-var form = new FormData();
-form.append("file", "/home/doyougnu/Downloads/dbpl17-variational-databases(1).pdf");
-
-var settings = {
-  "async": true,
-  "crossDomain": true,
-  "url": "http://localhost:9678/api/getSubGraph/?id=3,2&n=2",
-  "method": "GET",
-  "headers": {
-    "Content-Type": "application/json",
-    "mode": "cors",
-    "Cache-Control": "no-cache",
-    "Postman-Token": "af137d4d-4f07-a2d6-2baf-2920a4f9c443"
-  },
-  "processData": false,
-  "contentType": false,
-  "mimeType": "multipart/form-data",
-  "data": form
-}
-
-$.ajax(settings).done(function (response) {
-  console.log(response);
-});
-```
-**CAREFUL WITH THIS API** in its current implementation this api is slow because we need to translate it into an `apoc` procedure. Typical response times are <5 seconds but >2 seconds. You also could get **way more data** than you expect if you aren't careful.
-
-### getSubGraph   
-**API:** /api/getSubGraph/   
-**Request:** Query Parameters
-```
-http://localhost:9678/api/getSubGraph/?id=3
 http://localhost:9678/api/getSubGraph/?id=2&n=2&id=1
 ```
 **Results:** in order    
@@ -395,5 +330,81 @@ $.ajax(settings).done(function (response) {
 As you noticed in the second example passing an `n` will give you a subgraph `n` nodes away from the nodes you've given the api.
 **CAREFUL WITH THIS API** in its current implementation this api is slow because we need to translate it into an `apoc` procedure. Typical response times are <10 seconds but >5 seconds. You also could get **way more data** than you expect if you aren't careful, passing large n's will scale your data a ton!
 
+### getRecChildren   
+**API:** /api/getRecChildren/   
+**Request:** Query Parameters
+**Description**: Given a bunch of nodes as titles or id's get the highest impact, recommended children, in decreasing order of influence (so the first child is most influential) for all the given nodes.
+```
+http://localhost:9678/api/getRecChildren/?id=3&id=5&title="Formula choice calculus
+http://localhost:9678/api/getRecChildren/?id=3
+```
+Results in order:   
+```
+[
+    {
+        "forename": [
+            "M",
+            "E"
+        ],
+        "surname": [
+            "Erwig",
+            "Walkingshaw"
+        ],
+        "title": [
+            "The Choice Calculus: A Representation for Software Variation"
+        ],
+        "id": 835,
+```
+
+```
+[
+    {
+        "forename": [
+            "B",
+            "T",
+            "V",
+            "P",
+            "G"
+        ],
+        "surname": [
+            "Cate",
+            "Dalmau",
+            "Kolaitis"
+        ],
+        "title": [
+            "Learning schema mappings"
+```
+
+Notice that if you just give it one node, as in the second example, then you'll get the complete list of children for that node with the most influential at the top. You can also give this api multiple `id` and `title` query params, whatever is easier.
+
+**Request:** NodeJS style   
+
+```javascript
+var form = new FormData();
+form.append("file", "");
+
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "http://localhost:9678/api/getRecChildren/?id=3",
+  "method": "GET",
+  "headers": {
+    "Content-Type": "application/json",
+    "mode": "cors",
+    "Cache-Control": "no-cache",
+    "Postman-Token": "36c74598-c962-92c5-bef3-1f80ae7f16fb"
+  },
+  "processData": false,
+  "contentType": false,
+  "mimeType": "multipart/form-data",
+  "data": form
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+```
+
+**Performance** this algorithm is actually really fast at the moment <500ms for my localhost with 21 original papers. Expect that to be longer in production especially because this will scale as the database grows.
 
 **Toubleshooting**: Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
