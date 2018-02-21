@@ -4,6 +4,7 @@ All api's are supported in `tldr_be/src/clj/tldr_be/routes/home.clj` and are def
 (defroutes bus-routes ;;business-routes
   (POST "/api/uploadFile/"       [] d/insert-doc!)
   (GET "/api/getFile/"           [] d/get-doc)
+  (GET "/api/searchByTerm/"       [] d/search-postgres)
   (GET  "/api/getChildrenUnion/" [] neo/get-all-children)
   (GET  "/api/getChildrenInter/" [] neo/get-all-shared-children)
   (GET  "/api/getChildrenUnionBy/" [] neo/get-all-children-by)
@@ -409,3 +410,43 @@ $.ajax(settings).done(function (response) {
 **Performance**: this algorithm is actually really fast at the moment <500ms for my localhost with 21 original papers. Expect that to be longer in production especially because this will scale as the database grows.
 
 **Toubleshooting**: Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
+
+### SearchByTerm
+#### Given an author or title, return top 10 matches
+**API:** /api/getFile/     
+**Request:** Query Parameters 
+```
+http://localhost:9678/api/searchByTerm/?search_query="Martin Erwig"
+http://localhost:9678/api/searchByTerm/?search_query="nomatch"
+```
+
+**Request:** NodeJS Request Style    
+```var request = require("request");
+
+var options = { method: 'GET',
+  url: 'http://127.0.0.1:9678/api/searchByTerm/',
+  qs: { search_query: '%22Martin%20Erwig%22' },
+  headers: 
+   { 'Postman-Token': '20037ce1-395c-6e49-accd-63dbda4ec161',
+     'Cache-Control': 'no-cache' } };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+
+```
+#### Sample output
+```
+[
+    {
+        "pgid": 3,
+        "p_title": "GoalDebug: A Spreadsheet Debugger for End Users"
+    },
+    {
+        "pgid": 1,
+        "p_title": "Semantics-Based Explanations"
+    }
+]
+```
