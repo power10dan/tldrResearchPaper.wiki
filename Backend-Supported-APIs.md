@@ -322,4 +322,78 @@ $.ajax(settings).done(function (response) {
 ```
 **CAREFUL WITH THIS API** in its current implementation this api is slow because we need to translate it into an `apoc` procedure. Typical response times are <5 seconds but >2 seconds. You also could get **way more data** than you expect if you aren't careful.
 
+### getSubGraph   
+**API:** /api/getSubGraph/   
+**Request:** Query Parameters
+```
+http://localhost:9678/api/getSubGraph/?id=3
+http://localhost:9678/api/getSubGraph/?id=2&n=2&id=1
+```
+**Results:** in order    
+```
+[
+    {
+        "volume": [
+            "8"
+        ],
+        "forename": [
+            "Q",
+            "J",
+            "M",
+            "D"
+        ],
+        "surname": [
+            "Zeng",
+            "Patel",
+            "Page"
+...
+```
+
+```
+[
+    {
+        "forename": [
+            "S",
+            "M",
+            "E"
+        ],
+        "surname": [
+            "Chen",
+            "Erwig",
+            "Walkingshaw"
+        ],
+        "title": [
+...
+```
+**Request:** NodeJS style   
+
+```javascript
+var form = new FormData();
+form.append("file", "");
+
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "http://localhost:9678/api/getSubGraph/?id=3",
+  "method": "GET",
+  "headers": {
+    "Content-Type": "application/json",
+    "mode": "cors",
+    "Cache-Control": "no-cache",
+    "Postman-Token": "55f74e05-384e-9076-b0bf-5473ca8cf9a1"
+  },
+  "processData": false,
+  "contentType": false,
+  "mimeType": "multipart/form-data",
+  "data": form
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+```
+As you noticed in the second example passing an `n` will give you a subgraph `n` nodes away from the nodes you've given the api.
+**CAREFUL WITH THIS API** in its current implementation this api is slow because we need to translate it into an `apoc` procedure. Typical response times are <10 seconds but >5 seconds. You also could get **way more data** than you expect if you aren't careful, passing large n's will scale your data a ton!
+
+
 **Toubleshooting**: Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
