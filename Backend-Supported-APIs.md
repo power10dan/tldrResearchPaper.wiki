@@ -413,7 +413,7 @@ $.ajax(settings).done(function (response) {
 
 ### SearchByTerm
 #### Given an author or title, return top 10 matches
-**API:** /api/getFile/     
+**API:** /api/searchByTerm/     
 **Request:** Query Parameters 
 ```
 http://localhost:9678/api/searchByTerm/?search_query="Martin Erwig"
