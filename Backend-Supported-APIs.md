@@ -327,7 +327,8 @@ $.ajax(settings).done(function (response) {
   console.log(response);
 });
 ```
-As you noticed in the second example passing an `n` will give you a subgraph `n` nodes away from the nodes you've given the api.
+As you noticed in the second example passing an `n` will give you a subgraph `n` nodes away from the nodes you've given the api.    
+
 **CAREFUL WITH THIS API** in its current implementation this api is slow because we need to translate it into an `apoc` procedure. Typical response times are <10 seconds but >5 seconds. You also could get **way more data** than you expect if you aren't careful, passing large n's will scale your data a ton!
 
 ### getRecChildren   
@@ -405,6 +406,6 @@ $.ajax(settings).done(function (response) {
 });
 ```
 
-**Performance** this algorithm is actually really fast at the moment <500ms for my localhost with 21 original papers. Expect that to be longer in production especially because this will scale as the database grows.
+**Performance**: this algorithm is actually really fast at the moment <500ms for my localhost with 21 original papers. Expect that to be longer in production especially because this will scale as the database grows.
 
 **Toubleshooting**: Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
