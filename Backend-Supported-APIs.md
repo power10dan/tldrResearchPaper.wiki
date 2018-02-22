@@ -12,10 +12,10 @@ All api's are supported in `tldr_be/src/clj/tldr_be/routes/home.clj` and are def
   (GET  "/api/getNumNodes/"      [] neo/get-nodes)
   (GET "/api/getSubGraph/"       [] neo/get-subgraph)
   (GET "/api/getRecChildren/"       [] neo/get-recommended-children)
+  (GET "/api/getRec/"       [] neo/get-recommended)
   (POST "/login/" [] auth_handler/create-auth-token)
   (GET "/get-user" [] (restrict auth_handler/get-user {:handler auth/is-auth?
                                                        :on-error on-error})))
-
 ```
 You'll notice that `get-user` has extra logic. This route (or view if you are used to Django) is restricted for authorized user's only and only serves as an example of how to do this. It does nothing interesting.
 
@@ -407,9 +407,8 @@ $.ajax(settings).done(function (response) {
 });
 ```
 
-**Performance**: this algorithm is actually really fast at the moment <500ms for my localhost with 21 original papers. Expect that to be longer in production especially because this will scale as the database grows.
-
-**Toubleshooting**: Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
+#### Performance
+ this algorithm is actually really fast at the moment <500ms for my localhost with 21 original papers. Expect that to be longer in production especially because this will scale as the database grows.
 
 ### SearchByTerm
 #### Given an author or title, return top 10 matches
@@ -450,3 +449,106 @@ request(options, function (error, response, body) {
     }
 ]
 ```
+
+### getRecChildren   
+**API:** /api/getRec/   
+**Request:** Query Parameters
+#### Description
+ Given the pgid or titles of nodes get the most influential nodes around within 1 leg around them
+
+```
+http://localhost:9678/api/getRec/?id=19&title="Variational databases"
+http://localhost:9678/api/getRec/?id=23&id=9
+http://localhost:9678/api/getRec/?title="Variational Databases"
+```
+Results in order:   
+```
+[
+    {
+        "forename": [
+            "L",
+            "T",
+            "B"
+        ],
+        "surname": [
+            "Augustsson",
+            "Coquand",
+            "Nordstrrm"
+        ],
+        "title": [
+            "A short description of Another Logical Framework"
+        ],
+        "id": 828,
+...
+```
+
+This one is query a node that has no grandparent and a node that doesn't exist. In this case we get the recommended children of the nodes that do exist
+```
+[
+    {
+        "forename": [
+            "S",
+            "A",
+            "S",
+            "A",
+            "A"
+        ],
+        "surname": [
+            "Bhattacherjee",
+            "Chavan",
+            "Huang",
+            "Deshpande",
+            "Parameswaran"
+        ],
+        "title": [
+            "Principles of dataset versioning: Exploring the recreation/storage tradeoff"
+        ],
+        "id": 831,
+        "labels": [
+            "Cited"
+        ]
+    },
+    {
+        "forename": [
+            "B",
+            "V",
+...
+```
+
+```
+No papers found
+```
+
+**Request:** NodeJS style   
+
+```javascript
+var form = new FormData();
+form.append("file", "");
+
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "http://localhost:9678/api/getRec/?id=23,9",
+  "method": "GET",
+  "headers": {
+    "Content-Type": "application/json",
+    "mode": "cors",
+    "Cache-Control": "no-cache",
+    "Postman-Token": "c20719b9-9477-4dec-5ccf-a3c0633cb501"
+  },
+  "processData": false,
+  "contentType": false,
+  "mimeType": "multipart/form-data",
+  "data": form
+}
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+});
+```
+
+#### Performance
+ this api is pretty fast at the moment 200 < x <= 800ms. But expect that to scale with the db. That being said these times were with 22 papers and 1297 nodes.
+
+### TroubleShooting
+ Something happen with this api and not the union api? Are you sure you've installed the `apoc` plugin into neo4j? See [here](https://github.com/power10dan/tldrResearchPaper/wiki/Neo4j-installation-and-setup)
